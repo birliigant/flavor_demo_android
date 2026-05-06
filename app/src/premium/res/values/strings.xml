@@ -1,0 +1,3 @@
+<resources>
+    <string name="resource_owner_message">resource_owner_message comes from src/premium/res, unless a higher-priority environment source set replaces it.</string>
+</resources>

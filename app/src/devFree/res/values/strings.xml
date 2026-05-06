@@ -1,0 +1,3 @@
+<resources>
+    <string name="resource_owner_message">resource_owner_message comes from src/devFree/res, which has higher priority than both src/dev and src/free.</string>
+</resources>

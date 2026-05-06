@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Flavor Study Prod</string>
+    <string name="resource_owner_message">resource_owner_message comes from src/prod/res, so the environment flavor overrides the same resource from free or premium.</string>
+</resources>
