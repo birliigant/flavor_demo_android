@@ -8,6 +8,8 @@
 2. [Variant速查.md](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
 3. [Flavor原理.md](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
 4. [Flavor依赖关系图.md](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
+5. [Manifest合并示例.md](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
+6. [BuildConfig与manifestPlaceholders示例.md](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
 
 ## 文档说明
 
@@ -77,6 +79,38 @@
 - 结合图形理解 Flavor
 - 快速回忆 Variant 与依赖的关系
 
+### 5. Manifest 合并示例
+
+- [Manifest合并示例.md](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
+
+内容：
+
+- Manifest 在 Flavor 下的合并机制
+- 推荐的 Manifest 分层方式
+- 常见冲突和处理方式
+- 在当前项目里下一步最值得补的 Manifest 示例
+
+适合：
+
+- 想把 Flavor 用到组件声明层
+- 想理解 Manifest Merger 在多环境项目中的作用
+
+### 6. BuildConfig 与 manifestPlaceholders
+
+- [BuildConfig与manifestPlaceholders示例.md](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
+
+内容：
+
+- `BuildConfig` 和 `manifestPlaceholders` 的职责区别
+- 典型配置写法
+- 两者如何在真实项目中配合
+- 当前项目下一步最值得添加的字段
+
+适合：
+
+- 想把环境配置做得更像真实项目
+- 容易混淆“代码配置”和“Manifest 配置”的使用边界
+
 ## 当前文档结构
 
 ```text
@@ -84,16 +118,17 @@ docs/
 ├── index.md
 ├── Variant速查.md
 ├── Flavor原理.md
-└── Flavor依赖关系图.md
+├── Flavor依赖关系图.md
+├── Manifest合并示例.md
+└── BuildConfig与manifestPlaceholders示例.md
 ```
 
 ## 后续可继续补充的文档
 
 下面这些方向后面都很适合继续扩展：
 
-- `Manifest合并示例.md`
-- `BuildConfig与manifestPlaceholders示例.md`
 - `多渠道图标与文案隔离示例.md`
 - `真实项目中的Flavor拆分建议.md`
+- `常见Flavor踩坑清单.md`
 
 如果后续这些内容在项目里落地，我会继续默认放在 `docs/` 目录下。
