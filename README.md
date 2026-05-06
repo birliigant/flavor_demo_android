@@ -9,6 +9,13 @@
 
 项目目标不是做完整业务，而是让你能清楚看到 Flavor 在实际工程里的作用。
 
+## Docs
+
+- [文档首页](/Users/birliigant/code/android/flavor_study/docs/index.md:1)
+- [Variant速查](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
+- [Flavor原理](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
+- [Flavor依赖关系图](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
+
 ## 1. Flavor 设计
 
 本项目有两个 Flavor 维度：
