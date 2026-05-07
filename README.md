@@ -31,6 +31,8 @@
 - 同名资源覆盖
 - 组合 Source Set 优先级
 - `BuildConfig` 编译期常量
+- 首页海报式视觉对比
+- 启动图标的 Flavor 级覆盖
 - 文档化的 Manifest / 依赖 / 配置扩展思路
 
 你可以把它理解成一个“可以跑起来的 Flavor 学习沙盒”。
@@ -104,6 +106,19 @@ Build Type 当前主要有：
 - `src/devFree/res`
 
 这样你在切换 Variant 时，可以直接看到资源到底来自哪一层。
+
+### 2.1 更直观的视觉差异
+
+当前项目已经不只是用纯文本显示区别了，而是同时做了两层可视化对比：
+
+- 应用内首页 hero 海报
+  - `dev / prod` 改变整张海报的氛围色和环境 badge
+  - `free / premium` 改变渠道 chip、右侧图形块和卡片风格
+- 启动图标
+  - `dev / prod` 覆盖 `ic_launcher_background`
+  - `free / premium` 覆盖 `ic_launcher_foreground`
+
+也就是说，切换 Variant 后，你不止能在页面文字里看到差异，桌面图标和首页第一屏都会明显变化。
 
 ### 3. 组合 Source Set
 
@@ -205,6 +220,8 @@ listOf("environment", "channel")
 - 当前 `APPLICATION_ID`
 - 当前 `ENVIRONMENT_NAME`
 - 当前 `CHANNEL_NAME`
+- 不同环境下的整张 hero 海报风格
+- 不同渠道下的 chip 和右侧 poster 图形
 - 环境类来自哪个 Source Set
 - 渠道类来自哪个 Source Set
 - 同名资源最终来自哪个 Source Set
@@ -229,6 +246,11 @@ listOf("environment", "channel")
 - 看环境差异：`devFreeDebug` vs `prodFreeDebug`
 - 看渠道差异：`devFreeDebug` vs `devPremiumDebug`
 - 看组合效果：四个都跑一遍
+
+如果你已经把四个变体都安装到设备上，还可以直接从桌面图标观察：
+
+- `dev` 和 `prod` 背景风格不同
+- `free` 和 `premium` 前景图形不同
 
 ## 命令行构建
 
@@ -330,6 +352,11 @@ app/build/outputs/apk/prodPremium/debug/
 3. 切到 `devPremiumDebug`，观察渠道类和渠道资源变化
 4. 切到 `prodFreeDebug`，观察环境类和环境资源变化
 5. 切到 `prodPremiumDebug`，观察生产环境和 premium 的组合效果
+
+如果你想更快看出差异，建议把 `devFreeDebug` 和 `prodPremiumDebug` 同时装到设备上：
+
+- 桌面图标就已经不同
+- 打开后的首屏海报也会明显不同
 
 ## 这个项目更适合怎么学
 

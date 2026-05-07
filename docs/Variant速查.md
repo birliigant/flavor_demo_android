@@ -106,6 +106,8 @@ app/build/outputs/apk/prodPremium/debug/
 - 环境类来自 `src/dev/java`
 - 渠道类来自 `src/free/java`
 - 组合资源优先来自 `src/devFree/res`
+- 桌面图标是 Dev 背景 + Free 前景
+- 首页是暖橙色环境海报 + 蓝色 free 渠道视觉
 
 资源优先级可近似理解为：
 
@@ -120,6 +122,8 @@ src/devFree > src/debug > src/dev > src/free > src/main
 - 环境类来自 `src/dev/java`
 - 渠道类来自 `src/premium/java`
 - 如果没有 `src/devPremium/res`，资源会退到 `src/dev/res` 和 `src/premium/res`
+- 桌面图标是 Dev 背景 + Premium 前景
+- 首页是暖橙色环境海报 + 金色 premium 渠道视觉
 
 资源优先级可近似理解为：
 
@@ -134,6 +138,8 @@ src/debug > src/dev > src/premium > src/main
 - 环境类来自 `src/prod/java`
 - 渠道类来自 `src/free/java`
 - 如果没有 `src/prodFree/res`，资源会退到 `src/prod/res` 和 `src/free/res`
+- 桌面图标是 Prod 背景 + Free 前景
+- 首页是深绿色环境海报 + 蓝色 free 渠道视觉
 
 资源优先级可近似理解为：
 
@@ -148,6 +154,8 @@ src/debug > src/prod > src/free > src/main
 - 环境类来自 `src/prod/java`
 - 渠道类来自 `src/premium/java`
 - 资源优先会先选 `src/prod/res`
+- 桌面图标是 Prod 背景 + Premium 前景
+- 首页是深绿色环境海报 + 金色 premium 渠道视觉
 
 资源优先级可近似理解为：
 
@@ -164,6 +172,9 @@ src/debug > src/prod > src/premium > src/main
 - `APPLICATION_ID`
 - `ENVIRONMENT_NAME`
 - `CHANNEL_NAME`
+- hero 海报主色
+- channel chip 文案与颜色
+- 右侧 poster 图形和 caption
 - 环境类来源
 - 渠道类来源
 - 资源来源
