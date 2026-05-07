@@ -13,6 +13,7 @@
 ## 文档入口
 
 - [文档首页](/Users/birliigant/code/android/flavor_study/docs/index.md:1)
+- [Flavor使用教程](/Users/birliigant/code/android/flavor_study/docs/Flavor使用教程.md:1)
 - [Variant速查](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
 - [Flavor原理](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
 - [Flavor依赖关系图](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
@@ -34,6 +35,9 @@
 - 首页海报式视觉对比
 - 启动图标的 Flavor 级覆盖
 - 文档化的 Manifest / 依赖 / 配置扩展思路
+
+如果你想按“从配置到编译”的顺序上手，建议先看
+[docs/Flavor使用教程.md](/Users/birliigant/code/android/flavor_study/docs/Flavor使用教程.md:1)。
 
 你可以把它理解成一个“可以跑起来的 Flavor 学习沙盒”。
 

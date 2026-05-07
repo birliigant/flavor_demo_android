@@ -5,13 +5,14 @@
 如果你第一次看这个项目，推荐按下面顺序阅读：
 
 1. [README.md](/Users/birliigant/code/android/flavor_study/README.md:1)
-2. [Variant速查.md](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
-3. [Flavor原理.md](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
-4. [Flavor依赖关系图.md](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
-5. [Manifest合并示例.md](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
-6. [BuildConfig与manifestPlaceholders示例.md](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
-7. [多渠道图标与文案隔离示例.md](/Users/birliigant/code/android/flavor_study/docs/多渠道图标与文案隔离示例.md:1)
-8. [真实项目中的Flavor拆分建议.md](/Users/birliigant/code/android/flavor_study/docs/真实项目中的Flavor拆分建议.md:1)
+2. [Flavor使用教程.md](/Users/birliigant/code/android/flavor_study/docs/Flavor使用教程.md:1)
+3. [Variant速查.md](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
+4. [Flavor原理.md](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
+5. [Flavor依赖关系图.md](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
+6. [Manifest合并示例.md](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
+7. [BuildConfig与manifestPlaceholders示例.md](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
+8. [多渠道图标与文案隔离示例.md](/Users/birliigant/code/android/flavor_study/docs/多渠道图标与文案隔离示例.md:1)
+9. [真实项目中的Flavor拆分建议.md](/Users/birliigant/code/android/flavor_study/docs/真实项目中的Flavor拆分建议.md:1)
 
 ## 文档说明
 
@@ -32,7 +33,23 @@
 - 第一次打开项目
 - 想快速知道怎么运行
 
-### 2. Variant 速查
+### 2. Flavor 使用教程
+
+- [Flavor使用教程.md](/Users/birliigant/code/android/flavor_study/docs/Flavor使用教程.md:1)
+
+内容：
+
+- `build.gradle.kts` 里的 Flavor 配置怎么写
+- `src/dev`、`src/free` 这类目录怎么组织
+- 主代码怎么统一读取代码/资源/BuildConfig
+- 常用编译命令怎么写
+
+适合：
+
+- 第一次真正上手 Flavor
+- 想从配置一步一步走到编译命令
+
+### 3. Variant 速查
 
 - [Variant速查.md](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
 
@@ -49,7 +66,7 @@
 - 查命令
 - 查当前 Variant 应该看到什么
 
-### 3. Flavor 原理
+### 4. Flavor 原理
 
 - [Flavor原理.md](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
 
@@ -65,7 +82,7 @@
 - 理解底层机制
 - 想知道为什么这样配置能生效
 
-### 4. 依赖关系图
+### 5. 依赖关系图
 
 - [Flavor依赖关系图.md](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
 
@@ -81,7 +98,7 @@
 - 结合图形理解 Flavor
 - 快速回忆 Variant 与依赖的关系
 
-### 5. Manifest 合并示例
+### 6. Manifest 合并示例
 
 - [Manifest合并示例.md](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
 
@@ -97,7 +114,7 @@
 - 想把 Flavor 用到组件声明层
 - 想理解 Manifest Merger 在多环境项目中的作用
 
-### 6. BuildConfig 与 manifestPlaceholders
+### 7. BuildConfig 与 manifestPlaceholders
 
 - [BuildConfig与manifestPlaceholders示例.md](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
 
@@ -113,7 +130,7 @@
 - 想把环境配置做得更像真实项目
 - 容易混淆“代码配置”和“Manifest 配置”的使用边界
 
-### 7. 多渠道图标与文案隔离
+### 8. 多渠道图标与文案隔离
 
 - [多渠道图标与文案隔离示例.md](/Users/birliigant/code/android/flavor_study/docs/多渠道图标与文案隔离示例.md:1)
 
@@ -128,7 +145,7 @@
 - 想把渠道差异做得更接近真实分发项目
 - 想继续扩展资源层隔离能力
 
-### 8. 真实项目中的 Flavor 拆分建议
+### 9. 真实项目中的 Flavor 拆分建议
 
 - [真实项目中的Flavor拆分建议.md](/Users/birliigant/code/android/flavor_study/docs/真实项目中的Flavor拆分建议.md:1)
 
@@ -148,6 +165,7 @@
 ```text
 docs/
 ├── index.md
+├── Flavor使用教程.md
 ├── Variant速查.md
 ├── Flavor原理.md
 ├── Flavor依赖关系图.md
