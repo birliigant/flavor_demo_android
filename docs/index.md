@@ -10,6 +10,8 @@
 4. [Flavor依赖关系图.md](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
 5. [Manifest合并示例.md](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
 6. [BuildConfig与manifestPlaceholders示例.md](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
+7. [多渠道图标与文案隔离示例.md](/Users/birliigant/code/android/flavor_study/docs/多渠道图标与文案隔离示例.md:1)
+8. [真实项目中的Flavor拆分建议.md](/Users/birliigant/code/android/flavor_study/docs/真实项目中的Flavor拆分建议.md:1)
 
 ## 文档说明
 
@@ -111,6 +113,36 @@
 - 想把环境配置做得更像真实项目
 - 容易混淆“代码配置”和“Manifest 配置”的使用边界
 
+### 7. 多渠道图标与文案隔离
+
+- [多渠道图标与文案隔离示例.md](/Users/birliigant/code/android/flavor_study/docs/多渠道图标与文案隔离示例.md:1)
+
+内容：
+
+- 如何用资源目录隔离图标、名称、文案、颜色
+- 什么时候应该用资源覆盖，而不是代码分支
+- 当前项目下一步最值得补的渠道资源示例
+
+适合：
+
+- 想把渠道差异做得更接近真实分发项目
+- 想继续扩展资源层隔离能力
+
+### 8. 真实项目中的 Flavor 拆分建议
+
+- [真实项目中的Flavor拆分建议.md](/Users/birliigant/code/android/flavor_study/docs/真实项目中的Flavor拆分建议.md:1)
+
+内容：
+
+- 多环境多渠道项目应该怎么拆 Flavor
+- 如何控制 Variant 爆炸
+- Flavor 和模块化、远程配置的边界
+
+适合：
+
+- 准备把 Flavor 用到真实业务项目
+- 想知道什么时候应该加新维度，什么时候不该
+
 ## 当前文档结构
 
 ```text
@@ -120,15 +152,17 @@ docs/
 ├── Flavor原理.md
 ├── Flavor依赖关系图.md
 ├── Manifest合并示例.md
-└── BuildConfig与manifestPlaceholders示例.md
+├── BuildConfig与manifestPlaceholders示例.md
+├── 多渠道图标与文案隔离示例.md
+└── 真实项目中的Flavor拆分建议.md
 ```
 
 ## 后续可继续补充的文档
 
 下面这些方向后面都很适合继续扩展：
 
-- `多渠道图标与文案隔离示例.md`
-- `真实项目中的Flavor拆分建议.md`
 - `常见Flavor踩坑清单.md`
+- `CI中的Variant构建策略.md`
+- `多模块项目如何配合Flavor.md`
 
 如果后续这些内容在项目里落地，我会继续默认放在 `docs/` 目录下。

@@ -1,24 +1,43 @@
 # Flavor Study
 
-一个最小但可直接体验的 Android Flavor 示例项目，用来演示：
+一个最小但完整的 Android Flavor 示例项目，用来体验和理解：
 
 - 多环境：`dev` / `prod`
 - 多渠道：`free` / `premium`
-- 同名类如何按 Flavor 自动选择
+- 同名类如何在不同 Flavor 下自动切换
 - 同名资源如何按 Source Set 优先级自动覆盖
+- `BuildConfig`、`Manifest`、依赖配置如何跟着 Variant 一起变化
 
-项目目标不是做完整业务，而是让你能清楚看到 Flavor 在实际工程里的作用。
+这个项目的目标不是做业务功能，而是把 Flavor 这套机制拆开给你看清楚，并且尽量贴近真实工程实践。
 
-## Docs
+## 文档入口
 
 - [文档首页](/Users/birliigant/code/android/flavor_study/docs/index.md:1)
 - [Variant速查](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
 - [Flavor原理](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
 - [Flavor依赖关系图](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
+- [Manifest合并示例](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
+- [BuildConfig与manifestPlaceholders示例](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
+- [多渠道图标与文案隔离示例](/Users/birliigant/code/android/flavor_study/docs/多渠道图标与文案隔离示例.md:1)
+- [真实项目中的Flavor拆分建议](/Users/birliigant/code/android/flavor_study/docs/真实项目中的Flavor拆分建议.md:1)
 
-## 1. Flavor 设计
+## 项目亮点
 
-本项目有两个 Flavor 维度：
+这个示例项目不是只写了 `productFlavors` 就结束，而是同时演示了几层不同能力：
+
+- Flavor 维度设计
+- Variant 组合
+- 同名类切换
+- 同名资源覆盖
+- 组合 Source Set 优先级
+- `BuildConfig` 编译期常量
+- 文档化的 Manifest / 依赖 / 配置扩展思路
+
+你可以把它理解成一个“可以跑起来的 Flavor 学习沙盒”。
+
+## Flavor 设计
+
+当前项目在 [app/build.gradle.kts](/Users/birliigant/code/android/flavor_study/app/build.gradle.kts:22) 中定义了两个 Flavor 维度：
 
 - `environment`
   - `dev`
@@ -27,7 +46,12 @@
   - `free`
   - `premium`
 
-因此一共会生成 4 个主要变体：
+Build Type 当前主要有：
+
+- `debug`
+- `release`
+
+因此理论上会形成 8 个 Variant，其中最常用的 4 个 Debug Variant 是：
 
 - `devFreeDebug`
 - `devPremiumDebug`
@@ -36,13 +60,81 @@
 
 对应关系：
 
-- `dev/prod` 决定环境
-- `free/premium` 决定渠道
-- `debug` 是 Build Type
+- `dev / prod` 决定环境
+- `free / premium` 决定渠道
+- `debug / release` 决定构建类型
 
-## 2. 目录结构
+## 这个项目演示了什么
 
-关键目录如下：
+### 1. 同名类切换
+
+环境类：
+
+- [EnvironmentFlavor.kt](/Users/birliigant/code/android/flavor_study/app/src/dev/java/com/birliigant/flavor_study/EnvironmentFlavor.kt:1)
+- [EnvironmentFlavor.kt](/Users/birliigant/code/android/flavor_study/app/src/prod/java/com/birliigant/flavor_study/EnvironmentFlavor.kt:1)
+
+这两个类：
+
+- 包名相同
+- 类名相同
+- 实现不同
+
+当你构建 `dev...` 变体时，只会编译 `src/dev/java` 中的版本；
+构建 `prod...` 时，只会编译 `src/prod/java` 中的版本。
+
+渠道类同理：
+
+- [ChannelFlavor.kt](/Users/birliigant/code/android/flavor_study/app/src/free/java/com/birliigant/flavor_study/ChannelFlavor.kt:1)
+- [ChannelFlavor.kt](/Users/birliigant/code/android/flavor_study/app/src/premium/java/com/birliigant/flavor_study/ChannelFlavor.kt:1)
+
+### 2. 同名资源覆盖
+
+这个项目里有两个重点资源示例：
+
+- `string/resource_owner_message`
+- `color/flavor_badge_color`
+
+它们分别分布在：
+
+- `src/main/res`
+- `src/dev/res`
+- `src/prod/res`
+- `src/free/res`
+- `src/premium/res`
+- `src/devFree/res`
+
+这样你在切换 Variant 时，可以直接看到资源到底来自哪一层。
+
+### 3. 组合 Source Set
+
+项目里专门加了：
+
+- `app/src/devFree/`
+
+它用来演示：
+
+- 组合 Flavor Source Set 可以高于单独的 `dev` 和 `free`
+- 某些差异不必硬塞进公共 `dev` 或 `free`
+
+这在真实项目里很适合处理少量“只出现在某个特定组合中的差异”。
+
+### 4. BuildConfig 差异
+
+当前项目已经使用了：
+
+- `buildConfigField("String", "ENVIRONMENT_NAME", ...)`
+- `buildConfigField("String", "CHANNEL_NAME", ...)`
+
+所以主页面可以直接显示：
+
+- `BuildConfig.FLAVOR`
+- `BuildConfig.APPLICATION_ID`
+- `BuildConfig.ENVIRONMENT_NAME`
+- `BuildConfig.CHANNEL_NAME`
+
+## 目录结构
+
+核心目录如下：
 
 ```text
 app/src/main/
@@ -51,117 +143,96 @@ app/src/prod/
 app/src/free/
 app/src/premium/
 app/src/devFree/
+docs/
 ```
 
-含义：
+它们的职责可以这样理解：
 
-- `main`：所有变体共享的基础代码和资源
-- `dev`：开发环境专属代码和资源
-- `prod`：生产环境专属代码和资源
-- `free`：免费渠道专属代码和资源
-- `premium`：付费渠道专属代码和资源
-- `devFree`：只对 `devFree` 这个组合变体生效的更高优先级目录
+- `main`
+  - 所有 Variant 共享的基础代码、布局、主题、通用资源
+- `dev`
+  - 开发环境差异
+- `prod`
+  - 生产环境差异
+- `free`
+  - 免费渠道差异
+- `premium`
+  - 付费渠道差异
+- `devFree`
+  - `dev + free` 组合专属差异
+- `docs`
+  - 本项目所有说明文档
 
-## 3. 本项目演示了什么
+## Source Set 优先级怎么理解
 
-### 3.1 同名类的自动选择
+### `devFreeDebug`
 
-环境类：
-
-- `app/src/dev/java/com/birliigant/flavor_study/EnvironmentFlavor.kt`
-- `app/src/prod/java/com/birliigant/flavor_study/EnvironmentFlavor.kt`
-
-这两个文件类名完全相同，都是 `EnvironmentFlavor`，但内容不同。
-当你构建 `dev...` 变体时，会使用 `src/dev` 下的实现；
-当你构建 `prod...` 变体时，会使用 `src/prod` 下的实现。
-
-渠道类：
-
-- `app/src/free/java/com/birliigant/flavor_study/ChannelFlavor.kt`
-- `app/src/premium/java/com/birliigant/flavor_study/ChannelFlavor.kt`
-
-这两个文件类名也完全相同，都是 `ChannelFlavor`，会根据渠道自动切换。
-
-### 3.2 同名资源的自动覆盖
-
-这个项目里同名资源的例子有：
-
-- `string/resource_owner_message`
-- `color/flavor_badge_color`
-
-它们分别定义在：
-
-- `app/src/main/res/...`
-- `app/src/free/res/...`
-- `app/src/premium/res/...`
-- `app/src/dev/res/...`
-- `app/src/prod/res/...`
-- `app/src/devFree/res/...`
-
-构建不同变体时，Gradle 会按优先级自动决定最终打包哪一个同名资源。
-
-## 4. Resource 优先级
-
-以 `devFreeDebug` 为例，资源优先级可以理解为：
+可以近似理解为：
 
 ```text
-src/devFree > src/dev > src/free > src/main
+src/devFree > src/debug > src/dev > src/free > src/main
 ```
 
-所以：
+因此：
 
-- `devFreeDebug` 会优先选 `src/devFree/res`
-- 如果 `src/devFree/res` 没有这个资源，就退到 `src/dev/res`
-- 再没有就退到 `src/free/res`
-- 最后才退到 `src/main/res`
+- 同名资源优先取 `src/devFree`
+- 如果组合层没有，再退到 `src/dev`
+- 再退到 `src/free`
+- 最后退到 `src/main`
 
-以 `prodPremiumDebug` 为例，由于项目里没有 `src/prodPremium/res`，所以优先级实际表现为：
+### `prodPremiumDebug`
+
+因为当前项目没有 `src/prodPremium`，所以近似可以理解为：
 
 ```text
-src/prod > src/premium > src/main
+src/debug > src/prod > src/premium > src/main
 ```
 
-## 5. 运行后你会看到什么
+又因为 `flavorDimensions` 中：
 
-启动 App 后，首页会直接展示：
+```kotlin
+listOf("environment", "channel")
+```
+
+`environment` 在前，所以环境层优先级高于渠道层。
+
+## 页面运行后能看到什么
+
+启动应用后，首页会直接显示：
 
 - 当前 `FLAVOR`
 - 当前 `BUILD_TYPE`
 - 当前 `APPLICATION_ID`
-- `ENVIRONMENT_NAME`
-- `CHANNEL_NAME`
-- 当前环境类来自哪个 source set
-- 当前渠道类来自哪个 source set
-- 当前同名资源最终来自哪个 source set
+- 当前 `ENVIRONMENT_NAME`
+- 当前 `CHANNEL_NAME`
+- 环境类来自哪个 Source Set
+- 渠道类来自哪个 Source Set
+- 同名资源最终来自哪个 Source Set
 
-因此切换 Variant 后，不需要猜，页面会直接告诉你“这次编译到底选中了谁”。
+所以它不是“隐式演示”，而是把编译结果直接显示出来。
 
-## 6. Android Studio 中如何切换环境
+## Android Studio 中如何切换 Flavor
 
-在 Android Studio 中打开：
+打开：
 
 - `View > Tool Windows > Build Variants`
 
-然后把 `app` 模块切换为：
+然后把 `app` 模块切换成：
 
 - `devFreeDebug`
 - `devPremiumDebug`
 - `prodFreeDebug`
 - `prodPremiumDebug`
 
-切换后重新运行应用即可。
+推荐观察方式：
 
-如果你只想观察“环境切换”，建议对比：
+- 看环境差异：`devFreeDebug` vs `prodFreeDebug`
+- 看渠道差异：`devFreeDebug` vs `devPremiumDebug`
+- 看组合效果：四个都跑一遍
 
-- `devFreeDebug` 和 `prodFreeDebug`
+## 命令行构建
 
-如果你只想观察“渠道切换”，建议对比：
-
-- `devFreeDebug` 和 `devPremiumDebug`
-
-## 7. 命令行构建
-
-### 7.1 构建所有主要 Debug 变体
+### 构建单个 Debug Variant
 
 ```bash
 ./gradlew :app:assembleDevFreeDebug
@@ -170,33 +241,33 @@ src/prod > src/premium > src/main
 ./gradlew :app:assembleProdPremiumDebug
 ```
 
-### 7.2 一次构建全部 Debug 变体
+### 一次构建全部 Debug Variant
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
 
-### 7.3 构建所有变体
+### 一次构建全部 Variant
 
 ```bash
 ./gradlew :app:assemble
 ```
 
-### 7.4 查看 Source Set 信息
+### 查看 Source Set 解析结果
 
 ```bash
 ./gradlew :app:sourceSets
 ```
 
-这个命令很适合用来确认：
+这个命令很适合确认：
 
-- 某个 flavor 是否已经生效
-- 某个组合 source set 是否存在
-- Gradle 识别到了哪些目录
+- Gradle 识别到了哪些 Flavor Source Set
+- 是否存在组合 Source Set
+- 你的目录命名是否被正确解析
 
-## 8. 安装到设备或模拟器
+## 安装到设备或模拟器
 
-如果已经连接好设备或启动好模拟器，可以直接安装对应变体：
+如果已经有可用设备或模拟器，可以直接安装：
 
 ```bash
 ./gradlew :app:installDevFreeDebug
@@ -205,11 +276,9 @@ src/prod > src/premium > src/main
 ./gradlew :app:installProdPremiumDebug
 ```
 
-安装后在设备上启动即可观察差异。
+## APK 输出目录
 
-## 9. APK 输出位置
-
-典型输出目录如下：
+典型输出目录：
 
 ```text
 app/build/outputs/apk/devFree/debug/
@@ -223,63 +292,83 @@ app/build/outputs/apk/prodPremium/debug/
 - `app/build/outputs/apk/devFree/debug/app-dev-free-debug.apk`
 - `app/build/outputs/apk/prodPremium/debug/app-prod-premium-debug.apk`
 
-## 10. 当前 Flavor 对应的包名和版本名变化
+## 当前包名和版本名的变化
 
-项目中还配置了：
+当前配置里有这些后缀：
 
-- `dev` 添加 `applicationIdSuffix = ".dev"`
-- `free` 添加 `applicationIdSuffix = ".free"`
-- `premium` 添加 `applicationIdSuffix = ".premium"`
-- `dev` 添加 `versionNameSuffix = "-dev"`
-- `free` 添加 `versionNameSuffix = "-free"`
-- `premium` 添加 `versionNameSuffix = "-premium"`
+- `dev`
+  - `applicationIdSuffix = ".dev"`
+  - `versionNameSuffix = "-dev"`
+- `free`
+  - `applicationIdSuffix = ".free"`
+  - `versionNameSuffix = "-free"`
+- `premium`
+  - `applicationIdSuffix = ".premium"`
+  - `versionNameSuffix = "-premium"`
 
 因此：
 
-- `devFreeDebug` 的包名会变成 `com.birliigant.flavor_study.dev.free`
-- `prodPremiumDebug` 的包名会变成 `com.birliigant.flavor_study.premium`
+- `devFreeDebug`
+  - `APPLICATION_ID = com.birliigant.flavor_study.dev.free`
+  - `VERSION_NAME = 1.0-dev-free`
+- `devPremiumDebug`
+  - `APPLICATION_ID = com.birliigant.flavor_study.dev.premium`
+  - `VERSION_NAME = 1.0-dev-premium`
+- `prodFreeDebug`
+  - `APPLICATION_ID = com.birliigant.flavor_study.free`
+  - `VERSION_NAME = 1.0-free`
+- `prodPremiumDebug`
+  - `APPLICATION_ID = com.birliigant.flavor_study.premium`
+  - `VERSION_NAME = 1.0-premium`
 
-这样也能帮助你观察不同 Flavor 对最终安装包的影响。
+## 推荐测试顺序
 
-## 11. 推荐测试顺序
+第一次体验时，推荐按这个顺序：
 
-第一次体验时，可以按这个顺序测试：
+1. 运行 `devFreeDebug`
+2. 看首页展示的 `FLAVOR`、`APPLICATION_ID` 和资源来源
+3. 切到 `devPremiumDebug`，观察渠道类和渠道资源变化
+4. 切到 `prodFreeDebug`，观察环境类和环境资源变化
+5. 切到 `prodPremiumDebug`，观察生产环境和 premium 的组合效果
 
-1. 构建并运行 `devFreeDebug`
-2. 看页面显示的环境类、渠道类、资源来源
-3. 切到 `devPremiumDebug`，观察渠道变化
-4. 切到 `prodFreeDebug`，观察环境变化
-5. 切到 `prodPremiumDebug`，观察最终组合效果
+## 这个项目更适合怎么学
 
-## 12. 常用命令速查
+如果你是第一次接触 Flavor，推荐：
 
-```bash
-# 查看所有 source set
-./gradlew :app:sourceSets
+1. 先跑起来
+2. 再看 `Variant速查`
+3. 再看 `Flavor原理`
+4. 再看 `Flavor依赖关系图`
+5. 最后看 Manifest / BuildConfig / 多渠道资源隔离这些扩展文档
 
-# 构建 4 个主要 debug 变体
-./gradlew :app:assembleDevFreeDebug
-./gradlew :app:assembleDevPremiumDebug
-./gradlew :app:assembleProdFreeDebug
-./gradlew :app:assembleProdPremiumDebug
+这样学习路径会更顺。
 
-# 安装到设备
-./gradlew :app:installDevFreeDebug
-./gradlew :app:installDevPremiumDebug
-./gradlew :app:installProdFreeDebug
-./gradlew :app:installProdPremiumDebug
-```
+## 文档地图
 
-## 13. 这个示例最重要的结论
+### 项目入口
 
-Flavor 的核心价值就是：
+- [README.md](/Users/birliigant/code/android/flavor_study/README.md:1)
 
-- 用不同目录隔离不同环境/渠道的代码与资源
-- 保持业务调用代码不变
-- 通过构建变体自动切换实现
+### 快速上手
 
-在这个项目中，你可以直接看到：
+- [docs/Variant速查.md](/Users/birliigant/code/android/flavor_study/docs/Variant速查.md:1)
 
-- 同名类如何被不同 flavor 替换
-- 同名资源如何按优先级覆盖
-- 不同 flavor 如何影响包名、版本名和最终 APK
+### 理解原理
+
+- [docs/Flavor原理.md](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:1)
+- [docs/Flavor依赖关系图.md](/Users/birliigant/code/android/flavor_study/docs/Flavor依赖关系图.md:1)
+
+### 真实项目扩展
+
+- [docs/Manifest合并示例.md](/Users/birliigant/code/android/flavor_study/docs/Manifest合并示例.md:1)
+- [docs/BuildConfig与manifestPlaceholders示例.md](/Users/birliigant/code/android/flavor_study/docs/BuildConfig与manifestPlaceholders示例.md:1)
+- [docs/多渠道图标与文案隔离示例.md](/Users/birliigant/code/android/flavor_study/docs/多渠道图标与文案隔离示例.md:1)
+- [docs/真实项目中的Flavor拆分建议.md](/Users/birliigant/code/android/flavor_study/docs/真实项目中的Flavor拆分建议.md:1)
+
+## 当前项目最重要的结论
+
+你可以把这个项目最终总结成三句话：
+
+1. Flavor 的本质不是复制文件进 `main`，而是按 Variant 组合一套独立编译视图。
+2. 资源差异优先用 `res/` 目录解决，配置差异优先用 `BuildConfig` 和 Manifest 解决，逻辑差异再用 Flavor 源码目录。
+3. 真实项目做 Flavor 的关键不是“拆得越多越好”，而是“用最少的维度表达最稳定的差异”。
