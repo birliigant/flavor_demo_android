@@ -35,6 +35,7 @@
 - 版本名后缀
 - API 地址
 - 不同资源、不同图标、不同文案
+- 不同首页视觉和品牌表现
 
 ### 1.3 Flavor Dimension
 
@@ -238,6 +239,10 @@ val environmentFlavor = EnvironmentFlavor().describe()
 
 - `string/resource_owner_message`
 - `color/flavor_badge_color`
+- `string/environment_visual_badge`
+- `string/channel_visual_badge`
+- `color/environment_gradient_start`
+- `color/channel_scene_primary`
 
 这些资源分布在：
 
@@ -262,6 +267,27 @@ src/devFree > src/debug > src/dev > src/free > src/main
 - 再退到 `src/free/res`
 - 最后才用 `src/main/res`
 
+这套规则不只会影响普通字符串，也会影响当前项目里首屏视觉相关的资源。
+
+例如首页布局 [activity_main.xml](/Users/birliigant/code/android/flavor_study/app/src/main/res/layout/activity_main.xml:14)
+里会统一引用这些名字固定但来源可变的资源：
+
+- `@string/environment_visual_badge`
+- `@string/environment_visual_message`
+- `@string/channel_visual_badge`
+- `@string/channel_visual_caption`
+- `@color/environment_gradient_start`
+- `@color/environment_gradient_end`
+- `@color/channel_scene_primary`
+- `@color/channel_scene_secondary`
+
+所以当你切换：
+
+- `devFreeDebug`
+- `prodPremiumDebug`
+
+时，首屏 hero 海报、左侧环境 badge、右侧渠道 poster、底部资源 badge 都会一起变化。
+
 这就是为什么当前项目里的：
 
 - [app/src/devFree/res/values/strings.xml](/Users/birliigant/code/android/flavor_study/app/src/devFree/res/values/strings.xml:1)
@@ -274,6 +300,26 @@ src/devFree > src/debug > src/dev > src/free > src/main
 ```text
 src/debug > src/prod > src/premium > src/main
 ```
+
+当前项目还有一个更贴近真实工程的资源例子：启动图标。
+
+目前图标也是通过 Flavor Source Set 覆盖得到的：
+
+- `dev / prod` 覆盖 `ic_launcher_background.xml`
+- `free / premium` 覆盖 `ic_launcher_foreground.xml`
+
+对应文件：
+
+- [app/src/dev/res/drawable/ic_launcher_background.xml](/Users/birliigant/code/android/flavor_study/app/src/dev/res/drawable/ic_launcher_background.xml:1)
+- [app/src/prod/res/drawable/ic_launcher_background.xml](/Users/birliigant/code/android/flavor_study/app/src/prod/res/drawable/ic_launcher_background.xml:1)
+- [app/src/free/res/drawable/ic_launcher_foreground.xml](/Users/birliigant/code/android/flavor_study/app/src/free/res/drawable/ic_launcher_foreground.xml:1)
+- [app/src/premium/res/drawable/ic_launcher_foreground.xml](/Users/birliigant/code/android/flavor_study/app/src/premium/res/drawable/ic_launcher_foreground.xml:1)
+
+这说明资源覆盖不只适用于 `values/`，也适用于：
+
+- `drawable/`
+- `mipmap/`
+- `layout/`
 
 这里还能看到一个很重要的规则：
 
@@ -564,6 +610,24 @@ devFreeDebug = main + debug + dev + free + devFree
 - [app/src/devFree/res/values/strings.xml](/Users/birliigant/code/android/flavor_study/app/src/devFree/res/values/strings.xml:1)
 - [app/src/devFree/res/values/colors.xml](/Users/birliigant/code/android/flavor_study/app/src/devFree/res/values/colors.xml:1)
 
+### 13.6 首页视觉资源
+
+- [app/src/main/res/layout/activity_main.xml](/Users/birliigant/code/android/flavor_study/app/src/main/res/layout/activity_main.xml:1)
+- [app/src/main/res/values/colors.xml](/Users/birliigant/code/android/flavor_study/app/src/main/res/values/colors.xml:1)
+- [app/src/dev/res/values/colors.xml](/Users/birliigant/code/android/flavor_study/app/src/dev/res/values/colors.xml:1)
+- [app/src/prod/res/values/colors.xml](/Users/birliigant/code/android/flavor_study/app/src/prod/res/values/colors.xml:1)
+- [app/src/free/res/values/colors.xml](/Users/birliigant/code/android/flavor_study/app/src/free/res/values/colors.xml:1)
+- [app/src/premium/res/values/colors.xml](/Users/birliigant/code/android/flavor_study/app/src/premium/res/values/colors.xml:1)
+
+### 13.7 启动图标资源覆盖
+
+- [app/src/main/res/drawable/ic_launcher_background.xml](/Users/birliigant/code/android/flavor_study/app/src/main/res/drawable/ic_launcher_background.xml:1)
+- [app/src/dev/res/drawable/ic_launcher_background.xml](/Users/birliigant/code/android/flavor_study/app/src/dev/res/drawable/ic_launcher_background.xml:1)
+- [app/src/prod/res/drawable/ic_launcher_background.xml](/Users/birliigant/code/android/flavor_study/app/src/prod/res/drawable/ic_launcher_background.xml:1)
+- [app/src/main/res/drawable/ic_launcher_foreground.xml](/Users/birliigant/code/android/flavor_study/app/src/main/res/drawable/ic_launcher_foreground.xml:1)
+- [app/src/free/res/drawable/ic_launcher_foreground.xml](/Users/birliigant/code/android/flavor_study/app/src/free/res/drawable/ic_launcher_foreground.xml:1)
+- [app/src/premium/res/drawable/ic_launcher_foreground.xml](/Users/birliigant/code/android/flavor_study/app/src/premium/res/drawable/ic_launcher_foreground.xml:1)
+
 ---
 
 ## 14. 真实项目里常见的 Flavor 用法
@@ -683,6 +747,13 @@ AGP 会自动为 Flavor 和 Variant 生成对应依赖配置：
 - 渠道资源来自 `src/free/res`
 - 组合资源优先来自 `src/devFree/res`
 
+当前项目里，这不只是 `strings.xml` 里的文案切换，还包括：
+
+- 首屏 hero 海报的环境渐变
+- 渠道 chip 和右侧 poster 的图形色块
+- 启动图标的环境背景
+- 启动图标的渠道前景
+
 ### 配置层
 
 - `applicationId` 基础值来自 `defaultConfig`
@@ -696,6 +767,7 @@ AGP 会自动为 Flavor 和 Variant 生成对应依赖配置：
 - 主代码无需写 `if (isDev)` 这种硬编码分支
 - 同名类会被当前 Flavor 的实现接管
 - 同名资源会被高优先级 Source Set 覆盖
+- 首页视觉和桌面图标也会跟着当前 Variant 一起变化
 - 依赖也可以只注入到这个 Variant
 
 这就是 Flavor 在工程实践中的完整闭环。

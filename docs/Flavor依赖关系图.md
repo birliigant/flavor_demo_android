@@ -178,6 +178,8 @@ flowchart LR
 
 - [docs/Flavor原理.md](/Users/birliigant/code/android/flavor_study/docs/Flavor原理.md:233) 里提到的 `resource_owner_message`
 - `color/flavor_badge_color`
+- `string/environment_visual_badge`
+- `color/environment_gradient_start`
 
 在 `devFreeDebug` 下会优先使用：
 
@@ -272,6 +274,54 @@ flowchart TD
 
     MERGE --> OUT["最终打包结果：优先使用 src/prod/res 的值"]
 ```
+
+但当前项目已经不只是“字符串覆盖”了，首页视觉和桌面图标也都参与了同样的资源链路。
+
+### 6.1 首页 hero 视觉资源链路
+
+```mermaid
+flowchart TD
+    M1["src/main/res/layout/activity_main.xml<br/>统一引用 hero 资源名"]
+    D1["src/dev/res/values/colors.xml<br/>environment gradient / badge style"]
+    P1["src/prod/res/values/colors.xml<br/>environment gradient / badge style"]
+    F1["src/free/res/values/colors.xml<br/>channel scene / chip style"]
+    PR1["src/premium/res/values/colors.xml<br/>channel scene / chip style"]
+
+    M1 --> OUT1["当前 Variant 的首屏视觉结果"]
+    D1 --> OUT1
+    P1 --> OUT1
+    F1 --> OUT1
+    PR1 --> OUT1
+```
+
+你可以把它理解成：
+
+- layout 本身不变
+- 但它引用的颜色和文案名字固定、内容可变
+- 当前 Variant 会决定这些名字最终解析到哪一层资源
+
+### 6.2 启动图标资源链路
+
+```mermaid
+flowchart TD
+    ICON["mipmap-anydpi-v26/ic_launcher.xml<br/>统一引用 background + foreground"]
+    DEVBG["src/dev/res/drawable/ic_launcher_background.xml"]
+    PRODBG["src/prod/res/drawable/ic_launcher_background.xml"]
+    FREEFG["src/free/res/drawable/ic_launcher_foreground.xml"]
+    PREMFG["src/premium/res/drawable/ic_launcher_foreground.xml"]
+
+    ICON --> FINALICON["当前 Variant 的最终 launcher icon"]
+    DEVBG --> FINALICON
+    PRODBG --> FINALICON
+    FREEFG --> FINALICON
+    PREMFG --> FINALICON
+```
+
+这张图表达的是：
+
+- `dev / prod` 负责图标背景气质
+- `free / premium` 负责图标前景图形
+- 最终图标是“环境层 + 渠道层”共同作用的结果
 
 ---
 
