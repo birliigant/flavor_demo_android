@@ -1,4 +1,6 @@
 <resources>
     <string name="app_name">Flavor Study Prod</string>
+    <string name="environment_visual_badge">PROD ENV</string>
+    <string name="environment_visual_message">Deep green poster treatment means this build is using the production environment sources.</string>
     <string name="resource_owner_message">resource_owner_message comes from src/prod/res, so the environment flavor overrides the same resource from free or premium.</string>
 </resources>

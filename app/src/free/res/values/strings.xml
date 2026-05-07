@@ -1,3 +1,5 @@
 <resources>
+    <string name="channel_visual_badge">FREE CHANNEL</string>
+    <string name="channel_visual_caption">FREE</string>
     <string name="resource_owner_message">resource_owner_message comes from src/free/res, unless a higher-priority environment source set replaces it.</string>
 </resources>

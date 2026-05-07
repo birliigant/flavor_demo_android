@@ -1,3 +1,10 @@
 <resources>
     <color name="flavor_badge_color">#FF2E7D32</color>
+    <color name="environment_gradient_start">#FF2D8A63</color>
+    <color name="environment_gradient_end">#FF174F44</color>
+    <color name="environment_badge_color">#CC10382C</color>
+    <color name="environment_orb_start">#FFB9F3D1</color>
+    <color name="environment_orb_end">#FF61C38A</color>
+    <color name="environment_panel_background">#FFEAF8F1</color>
+    <color name="environment_panel_stroke">#FFA8DFC3</color>
 </resources>

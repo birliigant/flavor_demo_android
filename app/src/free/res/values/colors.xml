@@ -1,3 +1,11 @@
 <resources>
     <color name="flavor_badge_color">#FF1565C0</color>
+    <color name="channel_chip_color">#FFE8F3FF</color>
+    <color name="channel_chip_text">#FF0D3D70</color>
+    <color name="channel_scene_primary">#FF1E88E5</color>
+    <color name="channel_scene_secondary">#FF0E4E8A</color>
+    <color name="channel_square_start">#FFE9F5FF</color>
+    <color name="channel_square_end">#FFAACFF4</color>
+    <color name="channel_panel_background">#FFEFF7FF</color>
+    <color name="channel_panel_stroke">#FFAED0F0</color>
 </resources>

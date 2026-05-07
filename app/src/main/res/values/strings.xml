@@ -6,13 +6,17 @@
     <string name="build_type_line">BUILD_TYPE = %1$s</string>
     <string name="application_id_line">APPLICATION_ID = %1$s</string>
     <string name="dimension_line">ENVIRONMENT_NAME = %1$s | CHANNEL_NAME = %2$s</string>
-    <string name="environment_section_title">Same class name selected by environment</string>
-    <string name="channel_section_title">Same class name selected by channel</string>
-    <string name="resource_section_title">Same resource name selected by source-set priority</string>
+    <string name="environment_section_title">Environment implementation</string>
+    <string name="channel_section_title">Channel implementation</string>
+    <string name="resource_section_title">Resource selection result</string>
     <string name="resource_owner_message">resource_owner_message comes from src/main/res</string>
     <string name="resource_badge_text">Shared color resource: flavor_badge_color</string>
     <string name="field_source_line">sourceSet = %1$s</string>
     <string name="field_name_line">name = %1$s</string>
     <string name="field_endpoint_line">endpoint = %1$s</string>
     <string name="field_note_line">note = %1$s</string>
+    <string name="environment_visual_badge">ENVIRONMENT</string>
+    <string name="environment_visual_message">This hero block should change immediately when you switch from dev to prod.</string>
+    <string name="channel_visual_badge">CHANNEL</string>
+    <string name="channel_visual_caption">POSTER</string>
 </resources>

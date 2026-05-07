@@ -22,5 +22,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.environmentBody).text = environmentFlavor.render(this)
         findViewById<TextView>(R.id.channelBody).text = channelFlavor.render(this)
         findViewById<TextView>(R.id.resourceBody).text = getString(R.string.resource_owner_message)
+        findViewById<TextView>(R.id.environmentBadge).text = getString(R.string.environment_visual_badge)
+        findViewById<TextView>(R.id.heroMessage).text = getString(R.string.environment_visual_message)
+        findViewById<TextView>(R.id.channelChip).text = getString(R.string.channel_visual_badge)
+        findViewById<TextView>(R.id.sceneCaption).text = getString(R.string.channel_visual_caption)
     }
 }
