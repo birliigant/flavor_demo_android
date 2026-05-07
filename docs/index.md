@@ -90,7 +90,7 @@
 - Manifest 在 Flavor 下的合并机制
 - 推荐的 Manifest 分层方式
 - 常见冲突和处理方式
-- 在当前项目里下一步最值得补的 Manifest 示例
+- 如果把 Flavor Manifest 真正落到首页，该怎么联动展示
 
 适合：
 
@@ -106,7 +106,7 @@
 - `BuildConfig` 和 `manifestPlaceholders` 的职责区别
 - 典型配置写法
 - 两者如何在真实项目中配合
-- 当前项目下一步最值得添加的字段
+- 如果继续把配置结果展示到首页，建议怎么组织
 
 适合：
 

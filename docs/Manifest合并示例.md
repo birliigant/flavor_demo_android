@@ -50,6 +50,14 @@
 
 但这正好适合作为下一步扩展示例。
 
+与此同时，当前项目已经在页面和图标上做出了很明显的 Flavor 差异：
+
+- 首页 hero 海报
+- 渠道 poster
+- 启动图标前景/背景
+
+所以如果后面再把 Flavor 级 Manifest 落进来，最自然的下一步不是“只让它存在”，而是把它联动展示到首页里。
+
 ---
 
 ## 3. Manifest 在 Variant 中的合并视图
@@ -207,6 +215,14 @@ src/main/AndroidManifest.xml
 
 最终构建 `devFreeDebug` 时，这些节点会被统一合并进结果 Manifest。
 
+如果后面我们把这些字段真的加进项目里，首页就可以再多展示一组“Manifest merged result”，把当前 Variant 合并出的：
+
+- `app_env`
+- `channel_name`
+- `special_combo`
+
+直接显示出来。
+
 ---
 
 ## 6. Manifest 合并最常见的内容
@@ -289,6 +305,17 @@ productFlavors {
 
 这是比“复制两份几乎相同的 Manifest”更优雅的做法。
 
+如果希望它也能显示到首页，推荐不要只把它用于 `<data android:host="${hostName}" />`，
+还可以额外把它镜像到一个 `meta-data`：
+
+```xml
+<meta-data
+    android:name="deep_link_host"
+    android:value="${hostName}" />
+```
+
+这样首页就能读到最终替换后的值。
+
 ---
 
 ## 8. Manifest 合并冲突是怎么来的
@@ -354,7 +381,7 @@ Android Manifest Merger 提供了 `tools:` 命名空间来控制合并行为。
 
 ---
 
-## 10. 在当前项目里最值得补的 Manifest 示例
+## 10. 如果继续把 Flavor Manifest 落到当前项目
 
 如果后面我们要把这个示例项目继续做得更像真实工程，我最推荐补下面三类：
 
@@ -392,6 +419,50 @@ Android Manifest Merger 提供了 `tools:` 命名空间来控制合并行为。
 - `prod` 使用 `www.example.com`
 
 这样是最接近真实项目的演示方式之一。
+
+### 10.4 把 Manifest 结果联动到首页
+
+如果我们真的把这些字段做进项目，推荐首页再加一个新的展示卡片，例如：
+
+- `Manifest merged result`
+
+里面显示：
+
+- `app_env`
+- `channel_name`
+- `special_combo`
+- `deep_link_host`
+
+这样用户就能同时在一个页面里看到：
+
+- 代码层差异
+- 资源层差异
+- Manifest 层差异
+- BuildConfig 层差异
+
+这会让这个示例项目从“能讲原理”变成“能把原理一屏看懂”。
+
+### 10.5 首页如何读取 Manifest 值
+
+最直接的方式是读取 `ApplicationInfo.metaData`：
+
+```kotlin
+val appInfo = packageManager.getApplicationInfo(
+    packageName,
+    android.content.pm.PackageManager.ApplicationInfoFlags.of(
+        android.content.pm.PackageManager.GET_META_DATA.toLong()
+    )
+)
+
+val manifestBundle = appInfo.metaData
+val appEnv = manifestBundle?.getString("app_env").orEmpty()
+val channelName = manifestBundle?.getString("channel_name").orEmpty()
+val deepLinkHost = manifestBundle?.getString("deep_link_host").orEmpty()
+```
+
+然后把它们显示到一个新的 `TextView` 或卡片里即可。
+
+如果是较老的 Android API 写法，也可以使用传统的 `GET_META_DATA` 常量重载。
 
 ---
 
@@ -440,6 +511,7 @@ Android Manifest Merger 提供了 `tools:` 命名空间来控制合并行为。
 
 - 同名类切换
 - 同名资源覆盖
+- 首页和图标的强视觉差异
 
 如果再补上 Flavor 级 `AndroidManifest.xml`，这个项目就会更完整地覆盖：
 
@@ -448,4 +520,4 @@ Android Manifest Merger 提供了 `tools:` 命名空间来控制合并行为。
 - Manifest 层
 - 配置层
 
-这会非常接近真实 Android 多环境工程的结构。
+并且如果把 Manifest 合并结果也显示到首页，它就会非常接近真实 Android 多环境工程里“开发、调试、教学”三者兼顾的结构。

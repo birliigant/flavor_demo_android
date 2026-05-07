@@ -59,6 +59,16 @@ BuildConfig.CHANNEL_NAME
 
 这就是 `BuildConfig` 的标准用法。
 
+从展示层面看，当前项目已经把一部分 `BuildConfig` 结果显示在首页了：
+
+- `FLAVOR`
+- `BUILD_TYPE`
+- `APPLICATION_ID`
+- `ENVIRONMENT_NAME`
+- `CHANNEL_NAME`
+
+所以这篇文档后面提到的增强项，如果继续落地，最自然的方式也是直接把结果继续显示到首页。
+
 ---
 
 ## 3. BuildConfig 是什么
@@ -262,6 +272,11 @@ create("dev") {
 - Manifest 里 `<data android:host="${deepLinkHost}" />`
 - SDK `meta-data` 可以写 `${pushChannel}`
 
+如果还想把它们联动展示到首页，可以这样分工：
+
+- `BuildConfig` 相关值：直接在 `MainActivity` 中读取
+- `manifestPlaceholders` 相关值：通过 `meta-data` 镜像后再读取
+
 ---
 
 ## 11. 在当前项目里下一步最值得加什么
@@ -306,6 +321,27 @@ manifestPlaceholders["channelMeta"] = "premium"
 ```
 
 这样 Manifest 层的差异也能展示出来。
+
+### 11.3 首页如何同时展示 BuildConfig 和 Manifest
+
+如果后面继续增强这个项目，推荐首页新增一个单独区域，例如：
+
+- `Build + Manifest config`
+
+里面统一显示：
+
+- `BuildConfig.API_BASE_URL`
+- `BuildConfig.ENABLE_DEBUG_PANEL`
+- `meta-data.app_env`
+- `meta-data.channel_name`
+- `meta-data.deep_link_host`
+
+这样一来，页面就不只是展示“代码和资源选中了谁”，还可以展示：
+
+- 编译期代码常量
+- Manifest 合并后的最终值
+
+这会让 `BuildConfig` 和 `manifestPlaceholders` 的区别变得非常直观。
 
 ---
 
@@ -380,6 +416,7 @@ manifestPlaceholders["channelMeta"] = "premium"
 | App 名称 | 资源文件 | 更适合 `@string/app_name` |
 | 图标 | Flavor 资源目录 | 资源替换天然适合 |
 | 大块环境逻辑 | Flavor 源码目录 | 逻辑隔离更清晰 |
+| 首页配置展示 | `BuildConfig` + `meta-data` | 页面最容易直观看到差异 |
 
 ---
 

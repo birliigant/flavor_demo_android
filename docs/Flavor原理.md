@@ -390,6 +390,15 @@ Flavor 中很常见的做法是：
 - `prod` 使用正式环境的 `manifestPlaceholders`
 - 不同渠道放不同 `meta-data`
 
+如果后面把这些 Flavor Manifest 真的加进当前示例项目，最直观的展示方式不是只让它们停留在合并结果里，而是把最终 `meta-data` 或 Deep Link host 一起显示到首页。
+
+这样切换 Variant 时，你就能同时看到：
+
+- 代码实现差异
+- 资源视觉差异
+- BuildConfig 字段差异
+- Manifest 合并结果差异
+
 ---
 
 ## 9. BuildConfig 是怎么处理的
